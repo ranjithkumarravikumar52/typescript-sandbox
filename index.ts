@@ -1,6 +1,8 @@
 let myName: string = "bob";
 let numberOfWheels: number = 4;
 let isStudent: boolean = false;
+let ages: number[] = [100, 101];
+ages.push(1);
 
 // custom object type definitions
 type Address = {
@@ -37,3 +39,5 @@ let person2: Person = {
     country: "USA",
   },
 };
+
+let people: Person[] = [person1, person2];

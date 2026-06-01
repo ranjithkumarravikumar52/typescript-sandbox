@@ -29,7 +29,7 @@ function addNewPizza(pizzaObj: Pizza) {
   menu.push(pizzaObj);
 }
 
-function placeOrder(pizzaName) {
+function placeOrder(pizzaName: string) {
   const selectedPizza = menu.find((menuObj) => menuObj.name === pizzaName);
   if (!selectedPizza) {
     console.error(`selected pizza: ${selectedPizza}, for pizza name: ${pizzaName}`);
@@ -47,6 +47,10 @@ function placeOrder(pizzaName) {
 
 function completeOrder(orderId: number) {
   let selectedOrder = orderQueue.find((orderObj) => orderObj.id === orderId);
+  if (!selectedOrder) {
+    console.error(`selected order: ${selectedOrder}, for the orderId: ${orderId}`);
+    return;
+  }
   selectedOrder.status = "completed";
   return selectedOrder;
 }
