@@ -50,6 +50,26 @@ function completeOrder(orderId: number) {
   return selectedOrder;
 }
 
+function cancelOrder(orderId: number) {
+  const selectedOrder = orderQueue.find((eachOrder) => eachOrder.id === orderId);
+  if (!selectedOrder) {
+    console.error(`selected orderId: ${orderId} to cancel is not present in the order queue`);
+    return;
+  }
+  selectedOrder.status = "cancelled";
+  return selectedOrder;
+}
+
+function getOrdersByStatus(status: string) {
+  return orderQueue.filter((order) => order.status === status);
+}
+
+function displayMenu() {
+  menu.forEach((eachMenu, index) => {
+    console.log(`${index + 1}. ${eachMenu.name} - $${eachMenu.price}`);
+  });
+}
+
 addNewPizza({ name: "Chicken Bacon Ranch", price: 12 });
 addNewPizza({ name: "BBQ Chicken", price: 12 });
 addNewPizza({ name: "Spicy Sausage", price: 11 });
@@ -57,6 +77,6 @@ addNewPizza({ name: "Spicy Sausage", price: 11 });
 placeOrder("Chicken Bacon Ranch");
 completeOrder(1);
 
-console.log("Menu:", menu);
-console.log("Cash in register:", cashInRegister);
-console.log("Order queue:", orderQueue);
+displayMenu();
+// console.log("Cash in register:", cashInRegister);
+// console.log("Order queue:", orderQueue);
