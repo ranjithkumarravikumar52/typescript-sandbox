@@ -1,14 +1,12 @@
 let nextOrderId = 1;
+let cashInRegister = 100;
+const orderQueue: Order[] = [];
 
 type Pizza = {
   name: string;
   price: number;
 };
 
-/**
- * Challenge: Add an Order type. It should have `id`, `pizza`, and `status` properties.
- * Look through the code if you need a reminder as to what data types those should be.
- */
 type Order = {
   id: number;
   pizza: Pizza;
@@ -21,9 +19,6 @@ const menu: Pizza[] = [
   { name: "Hawaiian", price: 10 },
   { name: "Veggie", price: 9 },
 ];
-
-let cashInRegister = 100;
-const orderQueue: Order[] = [];
 
 function addNewPizza(pizzaObj: Pizza) {
   menu.push(pizzaObj);
@@ -46,7 +41,7 @@ function placeOrder(pizzaName: string) {
 }
 
 function completeOrder(orderId: number) {
-  let selectedOrder = orderQueue.find((orderObj) => orderObj.id === orderId);
+  const selectedOrder = orderQueue.find((orderObj) => orderObj.id === orderId);
   if (!selectedOrder) {
     console.error(`selected order: ${selectedOrder}, for the orderId: ${orderId}`);
     return;
