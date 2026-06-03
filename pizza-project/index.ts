@@ -73,9 +73,18 @@ addNewPizza({ id: 5, name: "Chicken Bacon Ranch", price: 12 });
 addNewPizza({ id: 6, name: "BBQ Chicken", price: 12 });
 addNewPizza({ id: 7, name: "Spicy Sausage", price: 11 });
 
-placeOrder("Chicken Bacon Ranch");
-completeOrder(1);
+const getPizzaDetail = (identifier: string | number) => {
+  if (typeof identifier === "string") {
+    return menu.find((p) => p.name.toLowerCase() === identifier.toLowerCase());
+  } else {
+    return menu.find((p) => p.id === identifier);
+  }
+};
+console.log("Pizza detail: ", getPizzaDetail(5));
 
-displayMenu();
-console.log("Cash in register:", cashInRegister);
-console.log("Order queue:", orderQueue);
+// placeOrder("Chicken Bacon Ranch");
+// completeOrder(1);
+
+// displayMenu();
+// console.log("Cash in register:", cashInRegister);
+// console.log("Order queue:", orderQueue);
