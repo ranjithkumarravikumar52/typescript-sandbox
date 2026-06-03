@@ -21,11 +21,11 @@ const menu: Pizza[] = [
   { id: 4, name: "Veggie", price: 9 },
 ];
 
-const addNewPizza = (pizzaObj: Pizza) => {
+const addNewPizza = (pizzaObj: Pizza): void => {
   menu.push(pizzaObj);
 };
 
-const placeOrder = (pizzaName: string) => {
+const placeOrder = (pizzaName: string): Order | undefined => {
   const selectedPizza = menu.find((menuObj) => menuObj.name === pizzaName);
   if (!selectedPizza) {
     console.error(`selected pizza: ${selectedPizza}, for pizza name: ${pizzaName}`);
@@ -41,7 +41,7 @@ const placeOrder = (pizzaName: string) => {
   return newOrder;
 };
 
-const completeOrder = (orderId: number) => {
+const completeOrder = (orderId: number): Order | undefined => {
   const selectedOrder = orderQueue.find((orderObj) => orderObj.id === orderId);
   if (!selectedOrder) {
     console.error(`selected order: ${selectedOrder}, for the orderId: ${orderId}`);
@@ -51,7 +51,7 @@ const completeOrder = (orderId: number) => {
   return selectedOrder;
 };
 
-const cancelOrder = (orderId: number) => {
+const cancelOrder = (orderId: number): Order | undefined => {
   const selectedOrder = orderQueue.find((eachOrder) => eachOrder.id === orderId);
   if (!selectedOrder) {
     console.error(`selected orderId: ${orderId} to cancel is not present in the order queue`);
@@ -61,9 +61,9 @@ const cancelOrder = (orderId: number) => {
   return selectedOrder;
 };
 
-const getOrdersByStatus = (status: string) => orderQueue.filter((order) => order.status === status);
+const getOrdersByStatus = (status: string): Order[] => orderQueue.filter((order) => order.status === status);
 
-const displayMenu = () => {
+const displayMenu = (): void => {
   menu.forEach((eachMenu, index) => {
     console.log(`${index + 1}. ${eachMenu.name} - $${eachMenu.price}`);
   });
@@ -73,14 +73,16 @@ addNewPizza({ id: 5, name: "Chicken Bacon Ranch", price: 12 });
 addNewPizza({ id: 6, name: "BBQ Chicken", price: 12 });
 addNewPizza({ id: 7, name: "Spicy Sausage", price: 11 });
 
-const getPizzaDetail = (identifier: string | number) => {
+const getPizzaDetail = (identifier: string | number): Pizza | undefined => {
   if (typeof identifier === "string") {
     return menu.find((p) => p.name.toLowerCase() === identifier.toLowerCase());
-  } else {
+  } else if (typeof identifier === "number") {
     return menu.find((p) => p.id === identifier);
+  } else {
+    throw new TypeError(`identifier: ${typeof identifier} must be of the type string or number`);
   }
 };
-console.log("Pizza detail: ", getPizzaDetail(5));
+console.log("Pizza detail: ", getPizzaDetail("Chicken Bacon Ranch"));
 
 // placeOrder("Chicken Bacon Ranch");
 // completeOrder(1);
