@@ -1,3 +1,5 @@
+let nextUserId = 1;
+
 type User = {
   id: number;
   username: string;
@@ -7,14 +9,13 @@ type User = {
 type UpdatedUser = Partial<User>;
 
 const users: User[] = [
-  { id: 1, username: "john_doe", role: "member" },
-  { id: 2, username: "jane_smith", role: "contributor" },
-  { id: 3, username: "alice_jones", role: "admin" },
-  { id: 4, username: "charlie_brown", role: "member" },
+  { id: nextUserId++, username: "john_doe", role: "member" },
+  { id: nextUserId++, username: "jane_smith", role: "contributor" },
+  { id: nextUserId++, username: "alice_jones", role: "admin" },
+  { id: nextUserId++, username: "charlie_brown", role: "member" },
 ];
 
 const updateUser = (id: number, updates: UpdatedUser) => {
-  // Find the user in the array by the id
   const foundUser = users.find((user) => user.id === id);
   if (!foundUser) {
     console.error("User not found for the given id: ", id);
@@ -23,8 +24,15 @@ const updateUser = (id: number, updates: UpdatedUser) => {
   Object.assign(foundUser, updates);
 };
 
-// Example updates:
-updateUser(1, { username: "new_john_doe" });
-updateUser(4, { role: "contributor" });
+function addNewUser(newUser: any): User {
+  const user: User = { id: nextUserId++, ...newUser };
+  users.push(user);
+  return user;
+}
+
+// updateUser(1, { username: "new_john_doe" });
+// updateUser(4, { role: "contributor" });
+
+addNewUser({ username: "joe_schema", role: "member" });
 
 console.log(users);
