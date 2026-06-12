@@ -1,43 +1,28 @@
-let myName: string = "bob";
-let numberOfWheels: number = 4;
-let isStudent: boolean = false;
-let ages: number[] = [100, 101];
-ages.push(1);
-
-// custom object type definitions
-type Address = {
-  street: string;
-  city: string;
-  country: string;
+type User = {
+  id: number;
+  username: string;
+  role: "member" | "contributor" | "admin";
 };
 
-type Person = {
-  name: string;
-  age: number;
-  isStudent: boolean;
-  address: Address; // nested custom object
+const users: User[] = [
+  { id: 1, username: "john_doe", role: "member" },
+  { id: 2, username: "jane_smith", role: "contributor" },
+  { id: 3, username: "alice_jones", role: "admin" },
+  { id: 4, username: "charlie_brown", role: "member" },
+];
+
+const updateUser = (id: number, updates: any) => {
+  // Find the user in the array by the id
+  const foundUser = users.find((user) => user.id === id);
+  if (!foundUser) {
+    console.error("User not found for the given id: ", id);
+    return;
+  }
+  Object.assign(foundUser, updates);
 };
 
-let person1: Person = {
-  name: "Ranjith",
-  age: 33,
-  isStudent: false,
-  address: {
-    street: "123 Street Dr",
-    city: "Bestcity",
-    country: "USA",
-  },
-};
+// Example updates:
+updateUser(1, { username: "new_john_doe" });
+updateUser(4, { role: "contributor" });
 
-let person2: Person = {
-  name: "Ranjith",
-  age: 33,
-  isStudent: false,
-  address: {
-    street: "123 Street Dr",
-    city: "Bestcity",
-    country: "USA",
-  },
-};
-
-let people: Person[] = [person1, person2];
+console.log(users);
