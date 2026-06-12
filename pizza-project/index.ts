@@ -1,4 +1,5 @@
 let nextOrderId = 1;
+let nextPizzaId = 1;
 let cashInRegister = 100;
 const orderQueue: Order[] = [];
 
@@ -15,10 +16,10 @@ type Order = {
 };
 
 const menu: Pizza[] = [
-  { id: 1, name: "Margherita", price: 8 },
-  { id: 2, name: "Pepperoni", price: 10 },
-  { id: 3, name: "Hawaiian", price: 10 },
-  { id: 4, name: "Veggie", price: 9 },
+  { id: nextPizzaId++, name: "Margherita", price: 8 },
+  { id: nextPizzaId++, name: "Pepperoni", price: 10 },
+  { id: nextPizzaId++, name: "Hawaiian", price: 10 },
+  { id: nextPizzaId++, name: "Veggie", price: 9 },
 ];
 
 const addNewPizza = (pizzaObj: Pizza): void => {
@@ -69,9 +70,9 @@ const displayMenu = (): void => {
   });
 };
 
-addNewPizza({ id: 5, name: "Chicken Bacon Ranch", price: 12 });
-addNewPizza({ id: 6, name: "BBQ Chicken", price: 12 });
-addNewPizza({ id: 7, name: "Spicy Sausage", price: 11 });
+addNewPizza({ id: nextPizzaId++, name: "Chicken Bacon Ranch", price: 12 });
+addNewPizza({ id: nextPizzaId++, name: "BBQ Chicken", price: 12 });
+addNewPizza({ id: nextPizzaId++, name: "Spicy Sausage", price: 11 });
 
 const getPizzaDetail = (identifier: string | number): Pizza | undefined => {
   if (typeof identifier === "string") {
@@ -82,11 +83,11 @@ const getPizzaDetail = (identifier: string | number): Pizza | undefined => {
     throw new TypeError(`identifier: ${typeof identifier} must be of the type string or number`);
   }
 };
-console.log("Pizza detail: ", getPizzaDetail("Chicken Bacon Ranch"));
+// console.log("Pizza detail: ", getPizzaDetail("Chicken Bacon Ranch"));
 
 // placeOrder("Chicken Bacon Ranch");
 // completeOrder(1);
 
-// displayMenu();
+displayMenu();
 // console.log("Cash in register:", cashInRegister);
 // console.log("Order queue:", orderQueue);
