@@ -4,7 +4,7 @@ let cashInRegister = 100;
 const orderQueue: Order[] = [];
 
 type Pizza = {
-  id?: number;
+  id: number;
   name: string;
   price: number;
 };
@@ -15,16 +15,18 @@ type Order = {
   status: "ordered" | "completed" | "cancelled";
 };
 
-const menu: Pizza[] = [
-  { name: "Margherita", price: 8 },
-  { name: "Pepperoni", price: 10 },
-  { name: "Hawaiian", price: 10 },
-  { name: "Veggie", price: 9 },
-];
+const menu: Pizza[] = [];
 
-const addNewPizza = (pizzaObj: Pizza): void => {
-  pizzaObj.id = nextPizzaId++;
-  menu.push(pizzaObj);
+/**
+ * Challenge:
+ * Fix the addNewPizza function using the Omit utility type. This might
+ * require more than just changing the "Pizza" typed `pizzaObj` parameter.
+ * Return the new pizza object (with the id added) from the function.
+ */
+const addNewPizza = (pizzaObj: Omit<Pizza, "id">): Pizza => {
+  const newPizza = { id: nextPizzaId++, ...pizzaObj };
+  menu.push(newPizza);
+  return newPizza;
 };
 
 const placeOrder = (pizzaName: string): Order | undefined => {
@@ -74,6 +76,10 @@ const displayMenu = (): void => {
 addNewPizza({ name: "Chicken Bacon Ranch", price: 12 });
 addNewPizza({ name: "BBQ Chicken", price: 12 });
 addNewPizza({ name: "Spicy Sausage", price: 11 });
+addNewPizza({ name: "Margherita", price: 8 });
+addNewPizza({ name: "Pepperoni", price: 10 });
+addNewPizza({ name: "Hawaiian", price: 10 });
+addNewPizza({ name: "Veggie", price: 9 });
 
 const getPizzaDetail = (identifier: string | number): Pizza | undefined => {
   if (typeof identifier === "string") {
