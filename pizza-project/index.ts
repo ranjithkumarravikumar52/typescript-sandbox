@@ -4,7 +4,7 @@ let cashInRegister = 100;
 const orderQueue: Order[] = [];
 
 type Pizza = {
-  id: number;
+  id?: number;
   name: string;
   price: number;
 };
@@ -16,13 +16,14 @@ type Order = {
 };
 
 const menu: Pizza[] = [
-  { id: nextPizzaId++, name: "Margherita", price: 8 },
-  { id: nextPizzaId++, name: "Pepperoni", price: 10 },
-  { id: nextPizzaId++, name: "Hawaiian", price: 10 },
-  { id: nextPizzaId++, name: "Veggie", price: 9 },
+  { name: "Margherita", price: 8 },
+  { name: "Pepperoni", price: 10 },
+  { name: "Hawaiian", price: 10 },
+  { name: "Veggie", price: 9 },
 ];
 
 const addNewPizza = (pizzaObj: Pizza): void => {
+  pizzaObj.id = nextPizzaId++;
   menu.push(pizzaObj);
 };
 
@@ -70,9 +71,9 @@ const displayMenu = (): void => {
   });
 };
 
-addNewPizza({ id: nextPizzaId++, name: "Chicken Bacon Ranch", price: 12 });
-addNewPizza({ id: nextPizzaId++, name: "BBQ Chicken", price: 12 });
-addNewPizza({ id: nextPizzaId++, name: "Spicy Sausage", price: 11 });
+addNewPizza({ name: "Chicken Bacon Ranch", price: 12 });
+addNewPizza({ name: "BBQ Chicken", price: 12 });
+addNewPizza({ name: "Spicy Sausage", price: 11 });
 
 const getPizzaDetail = (identifier: string | number): Pizza | undefined => {
   if (typeof identifier === "string") {
