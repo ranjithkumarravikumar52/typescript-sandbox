@@ -4,6 +4,12 @@ type User = {
   role: "member" | "contributor" | "admin";
 };
 
+type UpdatedUser = {
+  id?: number;
+  username?: string;
+  role?: "member" | "contributor" | "admin";
+};
+
 const users: User[] = [
   { id: 1, username: "john_doe", role: "member" },
   { id: 2, username: "jane_smith", role: "contributor" },
@@ -11,7 +17,7 @@ const users: User[] = [
   { id: 4, username: "charlie_brown", role: "member" },
 ];
 
-const updateUser = (id: number, updates: any) => {
+const updateUser = (id: number, updates: UpdatedUser) => {
   // Find the user in the array by the id
   const foundUser = users.find((user) => user.id === id);
   if (!foundUser) {
