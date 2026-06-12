@@ -36,3 +36,23 @@ const addNewUser = (newUser: Omit<User, "id">): User => {
 addNewUser({ username: "joe_schema", role: "member" });
 
 console.log(users);
+
+const gameScores = [14, 21, 33, 42, 59];
+const favoriteThings = ["raindrops on roses", "whiskers on kittens", "bright copper kettles", "warm woolen mittens"];
+const voters = [
+  { name: "Alice", age: 42 },
+  { name: "Bob", age: 77 },
+];
+
+function getLastItem<PlaceholderType>(array: PlaceholderType[]) {
+  return array[array.length - 1];
+}
+
+/**
+ * Mini-challenge: call `getLastItem` (and console.log the returned value)
+ * on each of the 3 arrays above. Hover over different values to see what the Intellisense
+ * says about the types for each one.
+ */
+const a = getLastItem(gameScores);
+const b = getLastItem(favoriteThings);
+const c = getLastItem(voters);
