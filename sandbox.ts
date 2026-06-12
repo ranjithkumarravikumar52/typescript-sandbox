@@ -24,11 +24,11 @@ const updateUser = (id: number, updates: UpdatedUser) => {
   Object.assign(foundUser, updates);
 };
 
-function addNewUser(newUser: any): User {
+const addNewUser = (newUser: Omit<User, "id">): User => {
   const user: User = { id: nextUserId++, ...newUser };
   users.push(user);
   return user;
-}
+};
 
 // updateUser(1, { username: "new_john_doe" });
 // updateUser(4, { role: "contributor" });
