@@ -44,9 +44,9 @@ const voters = [
   { name: "Bob", age: 77 },
 ];
 
-function getLastItem<PlaceholderType>(array: PlaceholderType[]) {
+const getLastItem = <PlaceholderType>(array: PlaceholderType[]) => {
   return array[array.length - 1];
-}
+};
 
 /**
  * Mini-challenge: call `getLastItem` (and console.log the returned value)
