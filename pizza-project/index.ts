@@ -17,12 +17,6 @@ type Order = {
 
 const menu: Pizza[] = [];
 
-/**
- * Challenge:
- * Fix the addNewPizza function using the Omit utility type. This might
- * require more than just changing the "Pizza" typed `pizzaObj` parameter.
- * Return the new pizza object (with the id added) from the function.
- */
 const addNewPizza = (pizzaObj: Omit<Pizza, "id">): Pizza => {
   const newPizza = { id: nextPizzaId++, ...pizzaObj };
   menu.push(newPizza);
